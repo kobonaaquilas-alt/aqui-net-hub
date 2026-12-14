@@ -59,7 +59,7 @@ jobs:
       - name: Smoke test production Worker
         if: ${{ steps.cloudflare_credentials.outputs.available == 'true' }}
         env:
-          WORKER_URL: https://aqui-net-hub.kobonaaquilas.workers.dev
+          WORKER_URL: https://aqui-net-hub.aquinetpro.workers.dev
         run: |
           for attempt in $(seq 1 12); do
             if curl -fsS "$WORKER_URL/api/health" -o /tmp/aqui-health.json; then
